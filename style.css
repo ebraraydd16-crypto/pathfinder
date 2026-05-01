@@ -1,0 +1,754 @@
+/* -----------------------------------------------------------
+   PATHFINDER AI PLATFORM - KURUMSAL STİL DOSYASI
+   Versiyon: 2.0 (Full Content)
+   ----------------------------------------------------------- */
+
+/* --- 1. RESET VE TEMEL AYARLAR --- */
+:root {
+    --navy: #1F3A5F;        /* Ana Kurumsal Renk */
+    --navy-dark: #162b47;   /* Hover durumları için */
+    --teal: #00C4CC;        /* Vurgu ve Enerji Rengi */
+    --teal-light: #e0fbfb;  /* Arkaplan vurguları */
+    --orange: #FF6B6B;      /* Aksiyon (CTA) Rengi */
+    --light-bg: #f8f9fa;    /* Genel Arkaplan */
+    --white: #ffffff;
+    --grey-text: #555555;
+    --border-color: #e1e1e1;
+    --shadow-sm: 0 5px 15px rgba(0,0,0,0.05);
+    --shadow-lg: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    background-color: var(--light-bg);
+    line-height: 1.7;
+    overflow-x: hidden;
+    font-size: 16px;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- 2. TYPOGRAPHY --- */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.8rem; }
+h3 { font-size: 1.8rem; }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-white { color: var(--white) !important; }
+.text-teal { color: var(--teal) !important; }
+.text-orange { color: var(--orange) !important; }
+
+/* --- 3. HEADER & NAVİGASYON --- */
+header {
+    background: var(--navy);
+    padding: 0 5%;
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    border-bottom: 4px solid var(--teal);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: height 0.3s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+.brand img {
+    height: 50px;
+    margin-right: 15px;
+    border-radius: 50%;
+    background: white;
+    padding: 2px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 10px 18px;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Menü Hover Efekti */
+nav ul li a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: rgba(255,255,255,0.1);
+    transition: 0.3s;
+    z-index: -1;
+}
+
+nav ul li a:hover::before, nav ul li a.active::before {
+    width: 100%;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--teal);
+}
+
+.btn-game {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: 12px 25px !important;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-game:hover {
+    background: var(--white) !important;
+    color: var(--orange) !important;
+    transform: translateY(-3px);
+}
+
+/* --- SLIDER (YENİ TASARIM: YAZI SOLDA, RESİM SAĞDA) --- */
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 85vh; /* Yükseklik */
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--navy) 0%, #112233 100%); /* Arka plan artık lacivert */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    display: flex; /* İçeriği yan yana dizmek için */
+    align-items: center;
+    justify-content: center;
+    padding: 0 5%; /* Kenar boşlukları */
+    pointer-events: none; /* Pasif slaytlar tıklanamaz */
+}
+
+.slide.active {
+    opacity: 1;
+    pointer-events: all; /* Aktif slayt tıklanabilir */
+    z-index: 2;
+}
+
+/* İçerik Düzeni (Flexbox) */
+.slide-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    gap: 50px;
+}
+
+/* Sol Taraf: Yazılar */
+.slide-text {
+    flex: 1;
+    color: white;
+    text-align: left;
+    transform: translateY(30px);
+    opacity: 0;
+    transition: 1s ease;
+}
+
+.slide.active .slide-text {
+    transform: translateY(0);
+    opacity: 1;
+    transition-delay: 0.3s;
+}
+
+.slide-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.slide-text p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: rgba(255,255,255,0.8);
+    max-width: 90%;
+}
+
+/* Sağ Taraf: Resim Kutusu */
+.slide-image-box {
+    flex: 1;
+    position: relative;
+    transform: translateX(30px);
+    opacity: 0;
+    transition: 1s ease;
+}
+
+.slide.active .slide-image-box {
+    transform: translateX(0);
+    opacity: 1;
+    transition-delay: 0.5s;
+}
+
+.slide-image-box img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    border: 4px solid var(--teal); /* Turkuaz Çerçeve */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5); /* Derin Gölge */
+    background: white; /* Resim yüklenmezse beyaz dursun */
+    transition: 0.3s;
+}
+
+
+/* Responsive (Mobil) Ayarları */
+@media (max-width: 992px) {
+    .slide-inner {
+        flex-direction: column-reverse; /* Mobilde resim üstte, yazı altta olsun istersen column yap */
+        justify-content: center;
+        text-align: center;
+    }
+    .slide-text { text-align: center; margin-top: 20px; }
+    .slide-text h1 { font-size: 2.2rem; }
+    .slide-image-box img { max-width: 80%; transform: rotate(0deg); }
+}
+
+/* --- 5. ORTAK BÖLÜM (SECTION) STİLLERİ --- */
+.section {
+    padding: 100px 10%;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.section-title-wrapper {
+    text-align: center;
+    margin-bottom: 70px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title-wrapper p {
+    color: var(--grey-text);
+    font-size: 1.1rem;
+}
+
+h2.title {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+h2.title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--teal);
+    border-radius: 2px;
+}
+
+.bg-white { background-color: var(--white); }
+.bg-light { background-color: var(--light-bg); }
+.bg-navy { background-color: var(--navy); color: var(--white); }
+.bg-teal-light { background-color: var(--teal-light); }
+
+/* --- 6. GRID SİSTEMLERİ VE KARTLAR --- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    align-items: center;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+/* Feature Card */
+.feature-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s ease;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-15px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--teal);
+}
+
+.feature-card i {
+    font-size: 3.5rem;
+    color: var(--teal);
+    margin-bottom: 25px;
+    display: inline-block;
+    transition: 0.4s;
+}
+
+.feature-card:hover i {
+    color: var(--orange);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* --- 7. BUTON TASARIMLARI --- */
+.btn-main, .btn-secondary {
+    padding: 18px 45px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-main {
+    background: var(--teal);
+    color: var(--navy);
+}
+
+.btn-main:hover {
+    background: var(--orange);
+    color: var(--white);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+    margin-left: 20px;
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--navy);
+}
+
+/* --- 8. İSTATİSTİK SAYACI --- */
+.counter-box {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.counter-box h3 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--orange);
+    margin-bottom: 10px;
+}
+
+.counter-box p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    text-transform: uppercase;
+}
+
+/* --- 9. FİYATLANDIRMA TABLOSU (KURUMSAL DOLULUK) --- */
+.pricing-card {
+    background: var(--white);
+    padding: 50px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border-top: 5px solid var(--navy);
+    position: relative;
+    transition: 0.3s;
+}
+
+.pricing-card.popular {
+    transform: scale(1.05);
+    border-top-color: var(--orange);
+    box-shadow: var(--shadow-lg);
+    z-index: 2;
+}
+
+.pricing-tag {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--orange);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 20px 0;
+}
+
+.price span { font-size: 1rem; color: #777; font-weight: normal; }
+
+.pricing-card ul { margin: 30px 0; text-align: left; }
+.pricing-card ul li { margin-bottom: 15px; color: #555; }
+.pricing-card ul li i { color: var(--teal); margin-right: 10px; }
+
+/* --- 10. S.S.S. (ACCORDION) --- */
+.faq-item {
+    background: var(--white);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.faq-header {
+    padding: 20px 30px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    transition: 0.3s;
+}
+
+.faq-header:hover { background: var(--teal-light); }
+
+.faq-header h4 { margin: 0; font-size: 1.1rem; color: var(--navy); }
+.faq-header i { font-size: 1.2rem; color: var(--orange); transition: 0.3s; }
+
+.faq-body {
+    padding: 0 30px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: #fafafa;
+    color: #555;
+}
+
+.faq-item.active .faq-body { padding: 20px 30px; max-height: 200px; }
+.faq-item.active .faq-header i { transform: rotate(180deg); }
+
+/* --- 11. OYUN ALANI (DETAYLI) --- */
+.game-section {
+    background-color: #0b1e36; /* Derin uzay rengi */
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    padding: 80px 0;
+    text-align: center;
+}
+
+.game-console {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #222;
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0 0 50px rgba(0, 196, 204, 0.3);
+    border: 5px solid #333;
+    position: relative;
+}
+
+canvas {
+    background: #000;
+    border-radius: 10px;
+    border: 2px solid var(--teal);
+    display: block;
+    width: 100%;
+    cursor: crosshair;
+}
+
+.game-ui {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    margin-top: 15px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+}
+
+.game-controls-info {
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.key {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #777;
+    border-radius: 5px;
+    margin: 0 3px;
+    color: white;
+}
+
+/* --- 12. FOOTER --- */
+footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 80px 10% 30px;
+    font-size: 0.9rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.footer-about p { margin-top: 20px; line-height: 1.8; }
+.footer-col h4 { color: var(--white); margin-bottom: 25px; font-size: 1.2rem; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a { color: rgba(255,255,255,0.7); }
+.footer-col ul li a:hover { color: var(--orange); padding-left: 5px; }
+
+.newsletter input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 10px;
+}
+
+.newsletter button {
+    width: 100%;
+    padding: 12px;
+    background: var(--teal);
+    border: none;
+    color: var(--navy);
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.2rem;
+    margin-left: 15px;
+    background: rgba(255,255,255,0.1);
+    width: 40px; height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.social-icons a:hover { background: var(--orange); transform: rotate(360deg); }
+
+/* --- 13. RESPONSIVE --- */
+@media (max-width: 992px) {
+    h1 { font-size: 3rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .pricing-card.popular { transform: scale(1); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+    header { flex-direction: column; height: auto; padding: 20px; }
+    nav ul { flex-direction: column; width: 100%; margin-top: 20px; }
+    nav ul li { margin: 10px 0; width: 100%; text-align: center; }
+    nav ul li a { display: block; width: 100%; background: rgba(255,255,255,0.05); }
+    .slide-content h1 { font-size: 2.2rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .copyright { flex-direction: column; gap: 20px; }
+}
+/* --- MODERN İLETİŞİM FORMU TASARIMI (Floating Labels) --- */
+
+.contact-wrapper {
+    background: var(--white);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1); /* Daha yumuşak gölge */
+    border-top: 5px solid var(--teal); /* Üst kısma marka vurgusu */
+    position: relative;
+    overflow: hidden;
+}
+
+.modern-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Elemanlar arası boşluk */
+    margin-top: 20px;
+}
+
+/* Input Grupları */
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+/* Input ve Textarea Temel Stili */
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 15px 15px 15px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fcfcfc;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--navy);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Inputa Tıklanınca (Focus) */
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: var(--teal); /* Turkuaz Sınır */
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0, 196, 204, 0.1); /* Hafif turkuaz gölge */
+    transform: translateY(-2px);
+}
+
+/* Etiket (Label) Tasarımı */
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 0.95rem;
+    pointer-events: none; /* Tıklamayı engelle, inputa geçsin */
+    transition: 0.3s ease all;
+    background-color: transparent;
+    padding: 0 5px;
+}
+
+/* Textarea için etiketin konumu */
+.input-group textarea + label {
+    top: 25px;
+}
+
+/* --- Floating Effect (Sihirli Kısım) --- */
+/* Inputa odaklanıldığında VEYA içi doluysa etiket yukarı çıkar */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label {
+    top: 0;
+    font-size: 0.8rem;
+    color: var(--teal);
+    background-color: #fff; /* Çizgi üstüne gelince arkası beyaz olsun */
+    font-weight: 700;
+    transform: translateY(-50%);
+    left: 10px;
+}
+
+/* Form Butonu */
+.btn-submit {
+    padding: 18px;
+    background: linear-gradient(45deg, var(--navy), var(--teal));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.4s;
+    box-shadow: 0 10px 20px rgba(31, 58, 95, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 196, 204, 0.4);
+    background: linear-gradient(45deg, var(--teal), var(--navy));
+}
+
+.btn-submit i {
+    transition: 0.3s;
+}
+
+.btn-submit:hover i {
+    transform: translateX(5px); /* Ok işareti sağa kayar */
+}
